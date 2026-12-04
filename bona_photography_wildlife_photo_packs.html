@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bona Photography | Fine Art Wildlife & Bird Photo Packs</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            obsidian: '#090b0a',
+            charcoal: '#111513',
+            forest: '#16221c',
+            emeraldAccent: '#10b981',
+            mpBlue: '#009ee3',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle glassmorphism and anti-drag protection on preview images */
+    .glass-nav {
+      background: rgba(9, 11, 10, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .protected-img {
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090b0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232d28;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav border-b border-zinc-800/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-900/40 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:border-emerald-400 transition-colors">
+          <!-- Minimalist Feather / Aperture Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+            <line x1="16" y1="8" x2="2" y2="22"></line>
+            <line x1="17.5" y1="15" x2="9" y2="15"></line>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-white leading-none">
+            Bona <span class="text-emerald-400 font-normal italic">Photography</span>
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-400 mt-0.5" data-i18n="nav_subtitle">Wildlife & Nature</span>
+        </div>
+      </a>
+
+      <!-- Navigation & Language Pill -->
+      <div class="flex items-center gap-3 sm:gap-6">
+        <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-300">
+          <a href="#pack" class="hover:text-emerald-400 transition-colors" data-i18n="nav_pack">Featured Pack</a>
+          <a href="#gallery" class="hover:text-emerald-400 transition-colors" data-i18n="nav_gallery">Previews</a>
+          <a href="#about" class="hover:text-emerald-400 transition-colors" data-i18n="nav_about">About</a>
+        </nav>
+
+        <!-- Bilingual Switcher Pill (EN | ES) -->
+        <div class="flex items-center bg-zinc-900/90 border border-zinc-700/80 rounded-full p-1 shadow-inner" role="group" aria-label="Language Switcher">
+          <button 
+            id="btn-en" 
+            onclick="setLanguage('en')" 
+            class="px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 bg-emerald-500 text-zinc-950 shadow-sm">
+            EN
+          </button>
+          <button 
+            id="btn-es" 
+            onclick="setLanguage('es')" 
+            class="px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 text-zinc-400 hover:text-white">
+            ES
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden">
+    <!-- Ambient Background Glow -->
+    <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[90vw] max-w-4xl h-80 bg-emerald-600/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-xs font-medium mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span data-i18n="hero_badge">Edition 01 — Digital Collection Available</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.12] mb-5">
+            <span data-i18n="hero_title_1">Parrots & Wild Birds</span>
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-200 italic font-medium mt-1" data-i18n="hero_title_2">
+              Fine Art Photo Pack
+            </span>
+          </h1>
+
+          <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8" data-i18n="hero_desc">
+            Vibrant colors, intricate plumage textures, and authentic moments captured in the wild. Curated high-resolution photography ready for wallpapers, editorial design, prints, and creative projects.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#pack" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
+              <span data-i18n="hero_cta_primary">Get the Photo Pack</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+            <a href="#gallery" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-200 font-medium text-sm transition-all text-center" data-i18n="hero_cta_secondary">
+              Explore Sample Previews
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Featured Cover Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden border border-zinc-800 bg-charcoal shadow-2xl group">
+            <div class="aspect-[4/5] relative overflow-hidden">
+              <img 
+                src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=900&q=80" 
+                onerror="this.src='https://placehold.co/800x1000/111513/10b981?text=Bona+Photography'"
+                alt="Vibrant Scarlet Macaw Parrot" 
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 protected-img"
+              />
+              <!-- Gradient Overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+              
+              <!-- Subtle Watermark -->
+              <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/10 text-[11px] text-white/80 tracking-wider">
+                © Bona Photography
+              </div>
+
+              <!-- Bottom Overlay Info -->
+              <div class="absolute bottom-5 inset-x-5 flex items-end justify-between">
+                <div>
+                  <p class="text-xs uppercase tracking-widest text-emerald-400 font-semibold" data-i18n="hero_card_tag">Vol. 01 • Avian Series</p>
+                  <p class="font-serif text-xl text-white font-medium mt-0.5" data-i18n="hero_card_title">Neotropical Parrots & Birds</p>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
+                  25 HQ Photos
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SAMPLE PREVIEW GALLERY ================= -->
+  <section id="gallery" class="py-16 sm:py-24 border-t border-zinc-800/60 bg-charcoal/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.2em] text-emerald-400 font-semibold" data-i18n="gal_eyebrow">Curated Selection</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-2" data-i18n="gal_title">Inside the Collection</h2>
+        </div>
+        <p class="text-zinc-400 text-sm max-w-md" data-i18n="gal_subtitle">
+          Click any preview to inspect detail and lighting. Full pack includes uncompressed, watermark-free high-resolution files.
+        </p>
+      </div>
+
+      <!-- 6-Photo Responsive Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        
+        <!-- Photo 1 -->
+        <div onclick="openLightbox(0)" class="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 cursor-pointer aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1544923408-75c5cef46f14?auto=format&fit=crop&w=800&q=75" onerror="this.src='https://placehold.co/800x600/111513/10b981?text=Macaw+Preview'" alt="Blue and Gold Macaw" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 protected-img">
+          <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="px-4 py-2 rounded-full bg-black/75 border border-white/20 text-xs font-medium text-white backdrop-blur-sm" data-i18n="gal_inspect">Inspect Preview</span>
+          </div>
+          <span class="absolute bottom-3 right-3 text-[10px] font-medium text-white/60 bg-black/40 px-2 py-0.5 rounded pointer-events-none">Bona Photography</span>
+        </div>
+
+        <!-- Photo 2 -->
+        <div onclick="openLightbox(1)" class="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 cursor-pointer aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1555169062-013468b47731?auto=format&fit=crop&w=800&q=75" onerror="this.src='https://placehold.co/800x600/111513/10b981?text=Parrot+Preview'" alt="Colorful Parrot Portrait" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 protected-img">
+          <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="px-4 py-2 rounded-full bg-black/75 border border-white/20 text-xs font-medium text-white backdrop-blur-sm" data-i18n="gal_inspect">Inspect Preview</span>
+          </div>
+          <span class="absolute bottom-3 right-3 text-[10px] font-medium text-white/60 bg-black/40 px-2 py-0.5 rounded pointer-events-none">Bona Photography</span>
+        </div>
+
+        <!-- Photo 3 -->
+        <div onclick="openLightbox(2)" class="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 cursor-pointer aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=75" onerror="this.src='https://placehold.co/800x600/111513/10b981?text=Toucan+Preview'" alt="Keel-billed Toucan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 protected-img">
+          <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="px-4 py-2 rounded-full bg-black/75 border border-white/20 text-xs font-medium text-white backdrop-blur-sm" data-i18n="gal_inspect">Inspect Preview</span>
+          </div>
+          <span class="absolute bottom-3 right-3 text-[10px] font-medium text-white/60 bg-black/40 px-2 py-0.5 rounded pointer-events-none">Bona Photography</span>
+        </div>
+
+        <!-- Photo 4 -->
+        <div onclick="openLightbox(3)" class="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 cursor-pointer aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=800&q=75" onerror="this.src='https://placehold.co/800x600/111513/10b981?text=Wild+Bird+Preview'" alt="Kingfisher Wild Bird" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 protected-img">
+          <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="px-4 py-2 rounded-full bg-black/75 border border-white/20 text-xs font-medium text-white backdrop-blur-sm" data-i18n="gal_inspect">Inspect Preview</span>
+          </div>
+          <span class="absolute bottom-3 right-3 text-[10px] font-medium text-white/60 bg-black/40 px-2 py-0.5 rounded pointer-events-none">Bona Photography</span>
+        </div>
+
+        <!-- Photo 5 -->
+        <div onclick="openLightbox(4)" class="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 cursor-pointer aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1522926193341-e9ffd686c60f?auto=format&fit=crop&w=800&q=75" onerror="this.src='https://placehold.co/800x600/111513/10b981?text=Songbird+Preview'" alt="Wild Songbird on Branch" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 protected-img">
+          <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="px-4 py-2 rounded-full bg-black/75 border border-white/20 text-xs font-medium text-white backdrop-blur-sm" data-i18n="gal_inspect">Inspect Preview</span>
+          </div>
+          <span class="absolute bottom-3 right-3 text-[10px] font-medium text-white/60 bg-black/40 px-2 py-0.5 rounded pointer-events-none">Bona Photography</span>
+        </div>
+
+        <!-- Photo 6 -->
+        <div onclick="openLightbox(5)" class="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 cursor-pointer aspect-[4/3]">
+          <img src="https://images.unsplash.com/photo-1551085254-e96b210db58a?auto=format&fit=crop&w=800&q=75" onerror="this.src='https://placehold.co/800x600/111513/10b981?text=Tropical+Bird+Preview'" alt="Green Parakeet Closeup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 protected-img">
+          <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+            <span class="px-4 py-2 rounded-full bg-black/75 border border-white/20 text-xs font-medium text-white backdrop-blur-sm" data-i18n="gal_inspect">Inspect Preview</span>
+          </div>
+          <span class="absolute bottom-3 right-3 text-[10px] font-medium text-white/60 bg-black/40 px-2 py-0.5 rounded pointer-events-none">Bona Photography</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURED PRODUCT & CHECKOUT CARD ================= -->
+  <section id="pack" class="py-16 sm:py-24 relative">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      
+      <div class="rounded-3xl bg-gradient-to-b from-zinc-900/90 to-charcoal border border-zinc-800 p-6 sm:p-10 lg:p-12 shadow-2xl">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          
+          <!-- Pack Details & Specs -->
+          <div class="lg:col-span-7">
+            <div class="inline-block px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold mb-4" data-i18n="pack_badge">
+              INSTANT DIGITAL DOWNLOAD (.ZIP)
+            </div>
+            
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-4" data-i18n="pack_title">
+              Parrots & Wild Birds — Vol. 01
+            </h2>
+            
+            <p class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-6" data-i18n="pack_desc">
+              A carefully color-graded collection featuring macaws, wild parakeets, toucans, and native songbirds photographed in natural habitats. Ideal for desktop/mobile wallpapers, fine-art prints, editorial articles, and social media backgrounds.
+            </p>
+
+            <!-- Technical Specifications Grid -->
+            <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-6">
+              <div class="p-3.5 rounded-2xl bg-obsidian/70 border border-zinc-800/90">
+                <span class="text-xs text-zinc-400 block" data-i18n="spec_count_label">Quantity</span>
+                <span class="text-sm sm:text-base font-semibold text-white mt-0.5 block" data-i18n="spec_count_val">25 High-Res Photos</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-obsidian/70 border border-zinc-800/90">
+                <span class="text-xs text-zinc-400 block" data-i18n="spec_res_label">Resolution</span>
+                <span class="text-sm sm:text-base font-semibold text-white mt-0.5 block">6000 × 4000 px (300 DPI)</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-obsidian/70 border border-zinc-800/90">
+                <span class="text-xs text-zinc-400 block" data-i18n="spec_fmt_label">Formats</span>
+                <span class="text-sm sm:text-base font-semibold text-white mt-0.5 block" data-i18n="spec_fmt_val">JPG (sRGB) + Print Ready</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-obsidian/70 border border-zinc-800/90">
+                <span class="text-xs text-zinc-400 block" data-i18n="spec_lic_label">License</span>
+                <span class="text-sm sm:text-base font-semibold text-emerald-400 mt-0.5 block" data-i18n="spec_lic_val">Personal & Commercial</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dual-Currency Checkout Box -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-obsidian border border-zinc-800 p-6 sm:p-7 flex flex-col justify-between shadow-xl">
+              <div>
+                <span class="text-xs uppercase tracking-wider text-zinc-400 font-semibold" data-i18n="checkout_choose">Select Your Region / Currency</span>
+                
+                <!-- International USD Option -->
+                <div class="mt-4 pb-5 border-b border-zinc-800/80">
+                  <div class="flex items-baseline justify-between mb-2">
+                    <span class="text-sm font-medium text-zinc-300" data-i18n="usd_label">International (Global)</span>
+                    <span class="text-2xl font-bold text-white">$15 <span class="text-xs font-normal text-zinc-400">USD</span></span>
+                  </div>
+                  <!-- Replace href with your actual Gumroad / LemonSqueezy / PayPal link -->
+                  <a 
+                    href="#checkout-usd" 
+                    onclick="handleCheckoutNotice(event, 'USD')"
+                    class="w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/15">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    <span data-i18n="btn_buy_usd">Buy in USD ($15) — Card / PayPal</span>
+                  </a>
+                </div>
+
+                <!-- Argentina ARS Option -->
+                <div class="mt-5">
+                  <div class="flex items-baseline justify-between mb-2">
+                    <span class="text-sm font-medium text-zinc-300 flex items-center gap-1.5">
+                      <span>🇦🇷</span>
+                      <span data-i18n="ars_label">Argentina (Local)</span>
+                    </span>
+                    <span class="text-2xl font-bold text-white">$15.000 <span class="text-xs font-normal text-zinc-400">ARS</span></span>
+                  </div>
+                  <!-- Replace href with your actual Mercado Pago Payment Link -->
+                  <a 
+                    href="#checkout-ars" 
+                    onclick="handleCheckoutNotice(event, 'ARS')"
+                    class="w-full py-3.5 px-5 rounded-xl bg-[#009ee3] hover:bg-[#0089c7] text-white font-semibold text-sm transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#009ee3]/20">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                    <span data-i18n="btn_buy_ars">Comprar en ARS — Mercado Pago</span>
+                  </a>
+                </div>
+              </div>
+
+              <p class="text-[11px] text-zinc-500 text-center mt-5 leading-relaxed" data-i18n="checkout_note">
+                Automatic delivery via email & direct download link right after payment confirmation.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= ABOUT THE PHOTOGRAPHER ================= -->
+  <section id="about" class="py-16 sm:py-20 border-t border-zinc-800/60 bg-charcoal/30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 mx-auto mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+          <circle cx="12" cy="13" r="4"></circle>
+        </svg>
+      </div>
+      
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-4" data-i18n="about_title">
+        Behind Bona Photography
+      </h2>
+      
+      <p class="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-6" data-i18n="about_text">
+        Based in Argentina, Bona Photography is dedicated to patience-driven wildlife observation and ethical nature capture. Every frame in these packs is photographed in natural light—celebrating the vivid colors, behavior, and conservation of wild parrots and native birds.
+      </p>
+
+      <div class="inline-flex items-center gap-2 text-xs text-emerald-400 font-medium">
+        <span data-i18n="about_more">More nature packs (Forests, Landscapes & Fauna) coming soon.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-zinc-800/80 py-10 bg-obsidian">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+      
+      <div class="text-center sm:text-left">
+        <span class="font-serif text-lg font-bold text-white">Bona <span class="text-emerald-400 italic font-normal">Photography</span></span>
+        <p class="text-xs text-zinc-500 mt-1" data-i18n="footer_rights">© 2026 Bona Photography. All rights reserved.</p>
+      </div>
+
+      <!-- Social Links -->
+      <div class="flex items-center gap-4">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 hover:text-emerald-400 text-zinc-400 flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+        </a>
+        <a href="https://behance.net" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 hover:text-emerald-400 text-zinc-400 flex items-center justify-center transition-colors text-xs font-bold">
+          Bē
+        </a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 hover:text-emerald-400 text-zinc-400 flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+        </a>
+        <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 hover:text-emerald-400 text-zinc-400 flex items-center justify-center transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full bg-charcoal border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl">
+      <button onclick="closeLightbox()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/70 text-white hover:bg-emerald-500 hover:text-black flex items-center justify-center transition-colors" aria-label="Close">
+        ✕
+      </button>
+      <div class="relative bg-black flex items-center justify-center max-h-[75vh]">
+        <img id="lightbox-img" src="" alt="Preview" class="max-h-[75vh] w-auto object-contain protected-img">
+        <span class="absolute bottom-4 right-4 px-3 py-1 rounded bg-black/60 text-xs text-white/75 pointer-events-none">
+          © Bona Photography — Low-Res Preview
+        </span>
+      </div>
+      <div class="p-4 sm:px-6 flex items-center justify-between bg-charcoal border-t border-zinc-800">
+        <p id="lightbox-caption" class="text-sm font-medium text-zinc-200"></p>
+        <a href="#pack" onclick="closeLightbox()" class="text-xs font-semibold text-emerald-400 hover:underline" data-i18n="lb_cta">
+          Get Full Resolution →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CUSTOM MESSAGE TOAST (Replaces alert) ================= -->
+  <div id="toast-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-2xl bg-charcoal border border-zinc-700 p-6 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+      </div>
+      <h3 id="toast-title" class="font-serif text-xl font-bold text-white mb-2">Checkout Link Ready</h3>
+      <p id="toast-body" class="text-sm text-zinc-300 leading-relaxed mb-6"></p>
+      <button onclick="closeToast()" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm transition-colors" data-i18n="toast_close">
+        Got it
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT (I18N & INTERACTIVITY) ================= -->
+  <script>
+    // 1. Dictionary for English (Primary) & Spanish
+    const translations = {
+      en: {
+        nav_subtitle: "Wildlife & Nature",
+        nav_pack: "Featured Pack",
+        nav_gallery: "Previews",
+        nav_about: "About",
+        hero_badge: "Edition 01 — Digital Collection Available",
+        hero_title_1: "Parrots & Wild Birds",
+        hero_title_2: "Fine Art Photo Pack",
+        hero_desc: "Vibrant colors, intricate plumage textures, and authentic moments captured in the wild. Curated high-resolution photography ready for wallpapers, editorial design, prints, and creative projects.",
+        hero_cta_primary: "Get the Photo Pack",
+        hero_cta_secondary: "Explore Sample Previews",
+        hero_card_tag: "Vol. 01 • Avian Series",
+        hero_card_title: "Neotropical Parrots & Birds",
+        gal_eyebrow: "Curated Selection",
+        gal_title: "Inside the Collection",
+        gal_subtitle: "Click any preview to inspect detail and lighting. Full pack includes uncompressed, watermark-free high-resolution files.",
+        gal_inspect: "Inspect Preview",
+        pack_badge: "INSTANT DIGITAL DOWNLOAD (.ZIP)",
+        pack_title: "Parrots & Wild Birds — Vol. 01",
+        pack_desc: "A carefully color-graded collection featuring macaws, wild parakeets, toucans, and native songbirds photographed in natural habitats. Ideal for desktop/mobile wallpapers, fine-art prints, editorial articles, and social media backgrounds.",
+        spec_count_label: "Quantity",
+        spec_count_val: "25 High-Res Photos",
+        spec_res_label: "Resolution",
+        spec_fmt_label: "Formats",
+        spec_fmt_val: "JPG (sRGB) + Print Ready",
+        spec_lic_label: "License",
+        spec_lic_val: "Personal & Commercial",
+        checkout_choose: "Select Your Region / Currency",
+        usd_label: "International (Global)",
+        btn_buy_usd: "Buy in USD ($15) — Card / PayPal",
+        ars_label: "Argentina (Local)",
+        btn_buy_ars: "Comprar en ARS — Mercado Pago",
+        checkout_note: "Automatic delivery via email & direct download link right after payment confirmation.",
+        about_title: "Behind Bona Photography",
+        about_text: "Based in Argentina, Bona Photography is dedicated to patience-driven wildlife observation and ethical nature capture. Every frame in these packs is photographed in natural light—celebrating the vivid colors, behavior, and conservation of wild parrots and native birds.",
+        about_more: "More nature packs (Forests, Landscapes & Fauna) coming soon.",
+        footer_rights: "© 2026 Bona Photography. All rights reserved.",
+        lb_cta: "Get Full Resolution →",
+        toast_close: "Got it"
+      },
+      es: {
+        nav_subtitle: "Naturaleza y Fauna",
+        nav_pack: "Pack Destacado",
+        nav_gallery: "Muestras",
+        nav_about: "Sobre Mí",
+        hero_badge: "Edición 01 — Colección Digital Disponible",
+        hero_title_1: "Loros y Aves Silvestres",
+        hero_title_2: "Pack Fotográfico Fine Art",
+        hero_desc: "Colores vibrantes, texturas detalladas de plumaje y momentos auténticos capturados en estado silvestre. Fotografía en alta resolución lista para fondos de pantalla, diseño editorial, cuadros y proyectos creativos.",
+        hero_cta_primary: "Obtener el Pack de Fotos",
+        hero_cta_secondary: "Ver Muestras del Pack",
+        hero_card_tag: "Vol. 01 • Serie Aves",
+        hero_card_title: "Loros y Aves Neotropicales",
+        gal_eyebrow: "Selección Curada",
+        gal_title: "Dentro de la Colección",
+        gal_subtitle: "Hacé clic en cualquier imagen para ver los detalles. El pack completo incluye archivos en máxima resolución y sin marca de agua.",
+        gal_inspect: "Ver Muestra",
+        pack_badge: "DESCARGA DIGITAL INSTANTÁNEA (.ZIP)",
+        pack_title: "Loros y Aves Silvestres — Vol. 01",
+        pack_desc: "Una colección cuidadosamente revelada con guacamayos, cotorras silvestres, tucanes y aves autóctonas fotografiadas en su hábitat natural. Ideal para wallpapers, impresiones Fine Art, diseño y contenido digital.",
+        spec_count_label: "Cantidad",
+        spec_count_val: "25 Fotos en Alta Res.",
+        spec_res_label: "Resolución",
+        spec_fmt_label: "Formatos",
+        spec_fmt_val: "JPG (sRGB) + Listo p/ Imprimir",
+        spec_lic_label: "Licencia",
+        spec_lic_val: "Uso Personal y Comercial",
+        checkout_choose: "Elegí tu Región / Moneda",
+        usd_label: "Internacional (Exterior)",
+        btn_buy_usd: "Comprar en USD ($15) — Tarjeta / PayPal",
+        ars_label: "Argentina (Local)",
+        btn_buy_ars: "Comprar en ARS — Mercado Pago",
+        checkout_note: "Entrega automática por correo y enlace de descarga directa apenas se confirma el pago.",
+        about_title: "Detrás de Bona Photography",
+        about_text: "Desde Argentina, Bona Photography se dedica a la observación paciente de la vida silvestre y la captura ética de la naturaleza. Cada fotografía de estos packs fue tomada con luz natural, celebrando los colores y la conservación de nuestros loros y aves.",
+        about_more: "Próximamente nuevos packs de naturaleza (Bosques, Paisajes y Fauna).",
+        footer_rights: "© 2026 Bona Photography. Todos los derechos reservados.",
+        lb_cta: "Obtener Alta Resolución →",
+        toast_close: "Entendido"
+      }
+    };
+
+    let currentLang = 'en';
+
+    // 2. Language Switcher Logic
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update toggle pill styles
+      const btnEn = document.getElementById('btn-en');
+      const btnEs = document.getElementById('btn-es');
+
+      if (lang === 'en') {
+        btnEn.className = "px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 bg-emerald-500 text-zinc-950 shadow-sm";
+        btnEs.className = "px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 text-zinc-400 hover:text-white";
+      } else {
+        btnEs.className = "px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 bg-emerald-500 text-zinc-950 shadow-sm";
+        btnEn.className = "px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200 text-zinc-400 hover:text-white";
+      }
+
+      // Translate all elements with data-i18n
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+    }
+
+    // 3. Lightbox Preview Data & Controls
+    const previewPhotos = [
+      {
+        src: "https://images.unsplash.com/photo-1544923408-75c5cef46f14?auto=format&fit=crop&w=1200&q=85",
+        en: "01 / 25 — Blue-and-Yellow Macaw in Canopy",
+        es: "01 / 25 — Guacamayo Azul y Amarillo en Dosel"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1555169062-013468b47731?auto=format&fit=crop&w=1200&q=85",
+        en: "02 / 25 — Emerald & Crimson Parrot Portrait",
+        es: "02 / 25 — Retrato de Loro Esmeralda y Carmesí"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85",
+        en: "03 / 25 — Tropical Toucan Morning Light",
+        es: "03 / 25 — Tucán Tropical con Luz de la Mañana"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1200&q=85",
+        en: "04 / 25 — Riverbank Kingfisher Perch",
+        es: "04 / 25 — Martín Pescador en Ribera"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1522926193341-e9ffd686c60f?auto=format&fit=crop&w=1200&q=85",
+        en: "05 / 25 — Native Songbird Soft Bokeh",
+        es: "05 / 25 — Ave Cantor Nativa con Bokeh Suave"
+      },
+      {
+        src: "https://images.unsplash.com/photo-1551085254-e96b210db58a?auto=format&fit=crop&w=1200&q=85",
+        en: "06 / 25 — Wild Parakeet Feather Detail",
+        es: "06 / 25 — Detalle de Plumaje de Cotorra Silvestre"
+      }
+    ];
+
+    function openLightbox(index) {
+      const lightbox = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const caption = document.getElementById('lightbox-caption');
+
+      img.src = previewPhotos[index].src;
+      caption.textContent = previewPhotos[index][currentLang];
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    }
+
+    // 4. Placeholder Checkout Helper (Replace hrefs with real Gumroad / Mercado Pago links)
+    function handleCheckoutNotice(e, currency) {
+      e.preventDefault();
+      const modal = document.getElementById('toast-modal');
+      const title = document.getElementById('toast-title');
+      const body = document.getElementById('toast-body');
+
+      if (currency === 'USD') {
+        title.textContent = currentLang === 'en' ? 'Connect Your Gumroad / PayPal Link' : 'Conectá tu Link de Gumroad / PayPal';
+        body.textContent = currentLang === 'en'
+          ? 'Replace the href="#checkout-usd" attribute on this button with your Gumroad or Lemon Squeezy product URL to accept global USD payments automatically.'
+          : 'Reemplazá el atributo href="#checkout-usd" de este botón con tu enlace de Gumroad o Lemon Squeezy para cobrar en dólares automáticamente.';
+      } else {
+        title.textContent = currentLang === 'en' ? 'Connect Your Mercado Pago Link' : 'Conectá tu Link de Mercado Pago';
+        body.textContent = currentLang === 'en'
+          ? 'Replace href="#checkout-ars" with your Mercado Pago Payment Link (configured to redirect buyers to your private Google Drive folder after payment).'
+          : 'Reemplazá href="#checkout-ars" por tu Link de Pago de Mercado Pago (configurado para redirigir al comprador a tu carpeta de Google Drive al finalizar el pago).';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeToast() {
+      const modal = document.getElementById('toast-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Disable right-click context menu on protected preview images
+    document.addEventListener('contextmenu', function (e) {
+      if (e.target.classList.contains('protected-img')) {
+        e.preventDefault();
+      }
+    });
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeToast();
+      }
+    });
+  </script>
+</body>
+</html>
